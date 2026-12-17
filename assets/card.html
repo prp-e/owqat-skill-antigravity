@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{city_en}} | Prayer times · اوقات شرعی {{city_fa}}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;family=Vazirmatn:wght@400..700&amp;display=swap">
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: clamp(12px, 5vw, 64px);
+  background: #eae6dc;
+  color: #182c28;
+  font: 1rem/1.55 system-ui, Tahoma, sans-serif;
+}
+main { max-width: 920px; margin: auto; display: grid; gap: clamp(20px, 4vw, 40px); }
+.card {
+  --ink: #102e28;
+  --glow: #28584c;
+  --gold: #edcb8c;
+  border: 1px solid #d0bf9e;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #fcf8ef;
+  box-shadow: 0 14px 36px #352a1c20;
+}
+.card[lang="en"] { font-family: Ubuntu, system-ui, sans-serif; }
+.card[lang="fa"] { font-family: Vazirmatn, Tahoma, sans-serif; }
+.card[dir="rtl"] { --ink: #252039; --glow: #504064; }
+header {
+  padding: clamp(20px, 5vw, 46px);
+  border-block-end: 3px solid #bf9957;
+  color: #fff8e8;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 28px, #ffffff09 28px 29px),
+    radial-gradient(ellipse at top, var(--glow), var(--ink) 75%);
+}
+header p { margin: 0; color: var(--gold); font-weight: 700; }
+h1, h2 {
+  margin: .12em 0 .55em;
+  font-size: clamp(2rem, 6vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+dl, dd { margin: 0; }
+.dates, .events { display: grid; gap: 10px; }
+.dates { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+.dates > div { padding: 10px 12px; border: 1px solid #f2d8a563; border-radius: 10px; }
+.dates dt { color: var(--gold); font-size: .78rem; }
+.dates dd { overflow-wrap: anywhere; }
+.events {
+  padding: clamp(14px, 4vw, 32px);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr));
+}
+.tile {
+  display: grid;
+  align-content: space-between;
+  gap: 7px;
+  padding: 12px;
+  min-height: 92px;
+  border: 1px solid #e0d8ca;
+  border-radius: 13px;
+  background: #fffdf8;
+}
+.tile dt { font-size: .85rem; color: #3e514e; }
+.tile dd {
+  justify-self: start;
+  font-size: clamp(1.45rem, 4vw, 2.05rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.solar { background: #f7e5ba; border-color: #d6b576; }
+footer {
+  margin-inline: clamp(14px, 4vw, 32px);
+  padding-block: 12px 20px;
+  border-block-start: 1px solid #e0d8ca;
+  font-size: .85rem;
+  color: #46514d;
+}
+footer p { margin: 0 0 .5em; }
+footer ul { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; }
+footer a { color: #31594a; text-underline-offset: .18em; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+<article class="card" lang="en" dir="ltr" aria-labelledby="city-en">
+  <header>
+    <p>Prayer times · Local time</p>
+    <h1 id="city-en">{{city_en}}</h1>
+    <dl class="dates">
+      <div><dt>Gregorian</dt><dd>{{gregorian_en}}</dd></div>
+      <div><dt>Solar Hijri</dt><dd>{{solar_en}}</dd></div>
+      <div><dt>Lunar Hijri</dt><dd>{{lunar_en}}</dd></div>
+    </dl>
+  </header>
+  <dl class="events">{{events_en}}</dl>
+  <footer>
+    {{note_en}}
+    <ul aria-label="Sources">{{sources_en}}</ul>
+  </footer>
+</article>
+<article class="card" lang="fa" dir="rtl" aria-labelledby="city-fa">
+  <header>
+    <p>اوقات شرعی به وقت محلی</p>
+    <h2 id="city-fa">{{city_fa}}</h2>
+    <dl class="dates">
+      <div><dt>میلادی</dt><dd>{{gregorian_fa}}</dd></div>
+      <div><dt>شمسی</dt><dd>{{solar_fa}}</dd></div>
+      <div><dt>قمری</dt><dd>{{lunar_fa}}</dd></div>
+    </dl>
+  </header>
+  <dl class="events">{{events_fa}}</dl>
+  <footer>
+    {{note_fa}}
+    <ul aria-label="منابع">{{sources_fa}}</ul>
+  </footer>
+</article>
+</main>
+</body>
+</html>
